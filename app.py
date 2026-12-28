@@ -13,7 +13,7 @@ from style_classifier import evaluate_style_classifier, score_style, style_recom
 
 
 st.set_page_config(
-    page_title="叙事工坊 | 小说辅助创作",
+    page_title="小说创作助手",
     page_icon="✍",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -90,7 +90,7 @@ projects = list_projects()
 project_titles = {int(project["id"]): str(project["title"]) for project in projects}
 
 with st.sidebar:
-    st.markdown("### 叙事工坊")
+    st.markdown("### 小说创作助手")
     st.caption("NOVEL STUDIO · 创作工作台")
     st.divider()
     st.markdown("**当前项目**")
@@ -146,21 +146,6 @@ with st.sidebar:
     st.markdown("2. 生成大纲")
     st.markdown("3. 编写章节")
     st.markdown("4. 检查设定")
-    st.divider()
-    st.caption("大模型：智谱 GLM-4.7-Flash")
-    key_status = "已配置" if is_api_key_configured() else "未配置"
-    st.caption(f"API Key：{key_status}")
-    st.caption("小模型：中文题材分类")
-    with st.expander("分类器测试指标"):
-        metrics = evaluate_classifier()
-        st.caption(f"原创演示样本：{metrics['sample_count']} 条；测试集：{metrics['test_count']} 条")
-        st.metric("测试准确率", f"{metrics['accuracy']:.1%}")
-        st.metric("Macro-F1", f"{metrics['macro_f1']:.3f}")
-    with st.expander("风格小模型测试指标"):
-        style_metrics = evaluate_style_classifier()
-        st.caption(f"原创风格样本：{style_metrics['sample_count']} 条；测试集：{style_metrics['test_count']} 条")
-        st.metric("测试准确率", f"{style_metrics['accuracy']:.1%}")
-        st.metric("Macro-F1", f"{style_metrics['macro_f1']:.3f}")
 
 st.markdown('<div class="eyebrow">AI-assisted fiction workspace</div>', unsafe_allow_html=True)
 st.title("把一个念头，慢慢写成故事。")

@@ -147,8 +147,8 @@ class ApiClientTests(unittest.TestCase):
 class GenreClassifierTests(unittest.TestCase):
     def test_holdout_metrics_and_representative_prediction(self) -> None:
         metrics = evaluate_classifier()
-        self.assertEqual(metrics["sample_count"], 60)
-        self.assertEqual(metrics["test_count"], 15)
+        self.assertEqual(metrics["sample_count"], 132)
+        self.assertEqual(metrics["test_count"], 33)
         self.assertGreaterEqual(metrics["accuracy"], 0.6)
         self.assertGreaterEqual(metrics["macro_f1"], 0.6)
         self.assertIn("悬疑", available_genres())
@@ -186,8 +186,8 @@ class GenreClassifierTests(unittest.TestCase):
 class StyleClassifierTests(unittest.TestCase):
     def test_holdout_metrics_and_style_scores(self) -> None:
         metrics = evaluate_style_classifier()
-        self.assertEqual(metrics["sample_count"], 45)
-        self.assertEqual(metrics["test_count"], 12)
+        self.assertEqual(metrics["sample_count"], 90)
+        self.assertEqual(metrics["test_count"], 23)
         self.assertGreaterEqual(metrics["accuracy"], 0.7)
         self.assertGreaterEqual(metrics["macro_f1"], 0.7)
 

@@ -1,4 +1,4 @@
-streamlit>=1.40,<2.0
-python-dotenv>=1.0,<2.0
-zai-sdk>=0.2.3,<1.0
-scikit-learn>=1.5,<2.0
+streamlit>=1.40,<2.0  # 用于创建 Streamlit 应用
+python-dotenv>=1.0,<2.0  # 用于加载环境变量
+zai-sdk>=0.2.3,<1.0 # 用于与 ZAI 平台交互
+scikit-learn>=1.5,<2.0  # 用于机器学习任务
